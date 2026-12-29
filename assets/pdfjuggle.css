@@ -1,0 +1,143 @@
+/* PDFJuggle — PDF Tools (front-end cards) */
+
+.pdfjuggle-grid {
+	display: grid;
+	gap: 12px;
+	margin: 1em 0;
+}
+.pdfjuggle-cols-1 { grid-template-columns: 1fr; }
+.pdfjuggle-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.pdfjuggle-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.pdfjuggle-cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 900px) {
+	.pdfjuggle-cols-4 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+	.pdfjuggle-cols-3,
+	.pdfjuggle-cols-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 420px) {
+	.pdfjuggle-cols-2,
+	.pdfjuggle-cols-3,
+	.pdfjuggle-cols-4 { grid-template-columns: 1fr; }
+}
+
+.pdfjuggle-card {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 16px;
+	background: #fff;
+	border: 1px solid #e4e4e7;
+	border-left: 4px solid var(--pdfjuggle-accent, #FF2E93);
+	border-radius: 14px;
+	color: #141414;
+	text-decoration: none;
+	box-shadow: 0 1px 2px rgba(20, 20, 20, .05);
+	transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.pdfjuggle-card:hover,
+.pdfjuggle-card:focus {
+	transform: translateY(-3px);
+	box-shadow: 0 10px 24px rgba(20, 20, 20, .12);
+	border-color: var(--pdfjuggle-accent, #FF2E93);
+	color: #141414;
+	text-decoration: none;
+}
+
+.pdfjuggle-card-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	width: 42px;
+	height: 42px;
+	border-radius: 11px;
+	background: #fdf2f8;
+	color: var(--pdfjuggle-accent, #FF2E93);
+	transition: background .15s ease, color .15s ease;
+}
+.pdfjuggle-card:hover .pdfjuggle-card-icon,
+.pdfjuggle-card:focus .pdfjuggle-card-icon {
+	background: var(--pdfjuggle-accent, #FF2E93);
+	color: #fff;
+}
+
+.pdfjuggle-card-text {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	min-width: 0;
+	flex: 1;
+}
+.pdfjuggle-card-name {
+	font-weight: 650;
+	font-size: 14.5px;
+	line-height: 1.25;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.pdfjuggle-card-desc {
+	font-size: 12px;
+	line-height: 1.3;
+	color: #6b7280;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.pdfjuggle-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	flex: 0 0 auto;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	border-radius: 999px;
+	padding: 3px 9px;
+	line-height: 1.4;
+}
+.pdfjuggle-badge-free {
+	background: #eef7ee;
+	color: #1e7e34;
+	border: 1px solid #bfe3c6;
+}
+.pdfjuggle-badge-premium {
+	background: linear-gradient(135deg, #ffe9a8, #ffd54d);
+	color: #7a5200;
+	border: 1px solid #e8c24a;
+}
+
+/* Locked premium cards (no Premium account connected). */
+.pdfjuggle-card.is-locked .pdfjuggle-card-icon,
+.pdfjuggle-card.is-locked .pdfjuggle-card-text {
+	opacity: .55;
+}
+.pdfjuggle-card.is-locked:hover .pdfjuggle-card-icon {
+	background: #fdf2f8;
+	color: var(--pdfjuggle-accent, #FF2E93);
+}
+.pdfjuggle-card-lock {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: #141414;
+	color: #fff;
+}
+
+.pdfjuggle-note {
+	font-size: 12.5px;
+	color: #555;
+	margin-top: 6px;
+}
